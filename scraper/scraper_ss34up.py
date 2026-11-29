@@ -139,10 +139,24 @@ def log(message: str) -> None:
 
 def fetch(session: requests.Session, url: str) -> bytes:
     assert_official_url(url)
+    # Il sito del Comune è dietro un CDN con s-maxage di 72 ore: senza un
+    # parametro diverso a ogni run lo scraper può leggere una copia vecchia
+    # di giorni e riportare un calendario non più valido.
+    request_url = url
+    request_headers: dict[str, str] = {}
+    if url.startswith(VERBANIA_BASE):
+        separator = "&" if "?" in url else "?"
+        request_url = f"{url}{separator}_cb={int(time.time())}"
+        request_headers = {"Cache-Control": "no-cache", "Pragma": "no-cache"}
     last_error: Exception | None = None
     for attempt in range(RETRIES):
         try:
-            response = session.get(url, timeout=TIMEOUT, allow_redirects=True)
+            response = session.get(
+                request_url,
+                timeout=TIMEOUT,
+                allow_redirects=True,
+                headers=request_headers,
+            )
             if response.status_code >= 500:
                 raise requests.HTTPError(
                     f"HTTP {response.status_code}", response=response
