@@ -667,13 +667,20 @@ def extract_times(value: str) -> list[str]:
     return times
 
 
+# Da dicembre 2026 il Comune marca le celle del calendario con la sola icona
+# della legenda (❌ chiusa, ✅ aperta) al posto del testo; i mesi vecchi
+# continuano a usare le parole. Accettiamo anche le varianti tipografiche.
+CALENDAR_CLOSED_MARKERS = "❌✖✗✘"
+CALENDAR_OPEN_MARKERS = "✅✔✓☑"
+
+
 def normalize_calendar_status(value: str) -> str:
     text = clean_text(value).upper()
     if "CHIUSURA" in text and "NOTTUR" in text:
         return "CHIUSURA_NOTTURNA"
-    if "CHIUS" in text:
+    if "CHIUS" in text or any(marker in text for marker in CALENDAR_CLOSED_MARKERS):
         return "CHIUSA"
-    if "APERT" in text:
+    if "APERT" in text or any(marker in text for marker in CALENDAR_OPEN_MARKERS):
         return "APERTA"
     return "NON_DEFINITA"
 

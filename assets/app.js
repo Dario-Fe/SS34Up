@@ -456,7 +456,18 @@
     calendarSource.target = "_blank";
     calendarSource.rel = "noopener noreferrer";
 
-    container.innerHTML = (calendar.months || [])
+    // I mesi interamente passati restano in data.json (storico e riscontro
+    // con la fonte), ma non occupano piu spazio nel calendario: si parte dal
+    // mese della notte in corso, che prima delle 05:00 e ancora quella di ieri.
+    const visibleMonths = (calendar.months || []).filter((month) => {
+      const lastDay = (month.weeks || [])
+        .flat()
+        .filter(Boolean)
+        .pop();
+      return !lastDay || lastDay.date >= context.key;
+    });
+
+    container.innerHTML = visibleMonths
       .map((month) => {
         const rows = (month.weeks || [])
           .map((week) => {

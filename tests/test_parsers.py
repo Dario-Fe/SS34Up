@@ -78,6 +78,44 @@ def test_calendar_statuses_are_normalized(calendar):
     assert days["2026-10-24"]["night_closed"] is False
 
 
+def test_calendar_statuses_from_legend_icons():
+    # Da dicembre 2026 le celle dei nuovi mesi riportano solo l'icona della
+    # legenda: ❌ = chiusa, ✅ = aperta (i mesi precedenti usano il testo).
+    html = """
+    <article id="corpo">
+      <div class="richtext-wrapper">
+        <p><strong>LEGENDA:</strong></p>
+        <ul>
+          <li>❌ CHIUSA: strada chiusa dalle ore 21.00 alle ore 05.00</li>
+          <li>✅ <u><strong>APERTA</strong></u>: strada aperta a senso unico alternato</li>
+        </ul>
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <tr><th colspan="7"> GENNAIO 2027 </th></tr>
+            <tr><th>lu.</th><th>ma.</th><th>me.</th><th>gi.</th><th>ve.</th><th>sa.</th><th>do.</th></tr>
+            <tr>
+              <td><pre>01</pre><p>✅</p></td>
+              <td><pre>02</pre><p>❌</p></td>
+              <td><pre>03</pre><p>CHIUSURA<br />NOTTURNA</p></td>
+              <td><pre>04</pre><p></p></td>
+              <td> &nbsp; </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </article>
+    """
+    generated = parse_calendar(html, CALENDAR_URL)
+    days = {day["date"]: day for day in generated["days"]}
+    assert days["2027-01-01"]["status"] == "APERTA"
+    assert days["2027-01-01"]["night_closed"] is False
+    assert days["2027-01-02"]["status"] == "CHIUSA"
+    assert days["2027-01-02"]["night_closed"] is True
+    assert days["2027-01-03"]["status"] == "CHIUSURA_NOTTURNA"
+    assert days["2027-01-04"]["status"] == "NON_DEFINITA"
+    assert len(days) == 4
+
+
 def test_calendar_metadata_and_closure_window(calendar):
     assert calendar["updated_label"] == "21/10/2026 09:05"
     assert calendar["updated_at"].startswith("2026-10-21T09:05")
@@ -423,7 +461,21 @@ def test_generated_data_contract():
     assert data["meta"]["app"] == "SS34Up"
     assert data["meta"]["update_schedule"] == ["10:00", "18:00"]
     assert data["meta"]["timezone"] == "Europe/Rome"
-    assert len(data["calendar"]["days"]) == 81
+    # Il Comune estende il calendario nel tempo (oggi copre ottobre 2026 -
+    # maggio 2027): il contratto verifica la struttura, non il numero di mesi
+    # pubblicati in un dato momento.
+    calendar = data["calendar"]
+    days = calendar["days"]
+    assert len(calendar["months"]) >= 3
+    assert [month["key"] for month in calendar["months"]][:3] == [
+        "2026-10",
+        "2026-11",
+        "2026-12",
+    ]
+    assert days[0]["date"] == "2026-10-12"
+    assert [day["date"] for day in days] == sorted(day["date"] for day in days)
+    assert len(days) == len({day["date"] for day in days})
+    assert all(day["status"] in {"APERTA", "CHIUSA", "CHIUSURA_NOTTURNA", "NON_DEFINITA"} for day in days)
     assert len(data["services"]) == 4
     assert len(data["timetables"]) == 2
     assert data["notices"]
