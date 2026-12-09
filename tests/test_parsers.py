@@ -461,18 +461,22 @@ def test_generated_data_contract():
     assert data["meta"]["app"] == "SS34Up"
     assert data["meta"]["update_schedule"] == ["10:00", "18:00"]
     assert data["meta"]["timezone"] == "Europe/Rome"
-    # Il Comune estende il calendario nel tempo (oggi copre ottobre 2026 -
-    # maggio 2027): il contratto verifica la struttura, non il numero di mesi
-    # pubblicati in un dato momento.
+    # Il Comune estende il calendario nel tempo e ritira i mesi conclusi
+    # (oggi copre dicembre 2026 - maggio 2027): il contratto verifica la
+    # struttura, non il mese da cui parte il calendario pubblicato.
     calendar = data["calendar"]
     days = calendar["days"]
-    assert len(calendar["months"]) >= 3
-    assert [month["key"] for month in calendar["months"]][:3] == [
-        "2026-10",
-        "2026-11",
-        "2026-12",
-    ]
-    assert days[0]["date"] == "2026-10-12"
+    months = calendar["months"]
+    # Il Comune ritira i mesi conclusi e, verso la fine dei lavori, potrebbe
+    # pubblicarne pochi: basta che il calendario non sia vuoto.
+    assert months
+    keys = [month["key"] for month in months]
+    assert keys == sorted(keys)
+    assert len(keys) == len(set(keys))
+    assert all(
+        month["key"] == f"{month['year']:04d}-{month['month']:02d}" for month in months
+    )
+    assert days[0]["date"].startswith(keys[0])
     assert [day["date"] for day in days] == sorted(day["date"] for day in days)
     assert len(days) == len({day["date"] for day in days})
     assert all(day["status"] in {"APERTA", "CHIUSA", "CHIUSURA_NOTTURNA", "NON_DEFINITA"} for day in days)
