@@ -2,14 +2,14 @@
   "meta": {
     "app": "SS34Up",
     "version": 1,
-    "generated_at": "2026-12-14T00:43:52+01:00",
+    "generated_at": "2026-12-15T05:59:32+01:00",
     "timezone": "Europe/Rome",
     "update_schedule": [
       "10:00",
       "18:00"
     ],
     "schedule_note": "Aggiornamento automatico alle 10:00 e 18:00, ora italiana.",
-    "content_hash": "754d6bea3f652b5d4f4050aa423e35ef2a539f3e26f06a64917602efa5307585",
+    "content_hash": "5657f867b604b60827946b6892a51a4e264468d16d8323d9b73bce9a4e8942cf",
     "sources": [
       {
         "id": "comune-verbania",
@@ -2869,6 +2869,29 @@
     }
   ],
   "notices": [
+    {
+      "id": "navigazione-615120",
+      "source": "Navigazione Laghi",
+      "source_id": "615120",
+      "source_url": "https://www.navigazionelaghi.it/avvisi/sospensione-corse-25-dicembre-2026/",
+      "source_api": "https://www.navigazionelaghi.it/wp-json/wp/v2/avvisi?lago=9&per_page=100",
+      "category": "navigazione",
+      "tags": [
+        "Navigazione Laghi",
+        "Lago Maggiore"
+      ],
+      "title": "Sospensione corse 25 dicembre 2026",
+      "summary": "NAVIGAZIONE LAGO MAGGIORE GESTIONE GOVERNATIVA AVVISO AL PUBBLICO n° 35/26 VENERDI’ 25 DICEMBRE 2026 verranno soppresse le seguenti corse: In partenza da Arona Corse: 700 ( h. 07.00 ) – 702 ( h.07.25 ) – 704 ( h. 07.55 ) – 706 ( h. 08.30 ) – 718 ( h. 11.30 ) – 722 ( h. 12.35 ) – 724 ( h. 13:30 ) – 726 ( h. 14:00 ) – 72…",
+      "body_text": "NAVIGAZIONE LAGO MAGGIORE GESTIONE GOVERNATIVA AVVISO AL PUBBLICO n° 35/26 VENERDI’ 25 DICEMBRE 2026 verranno soppresse le seguenti corse: In partenza da Arona Corse: 700 ( h. 07.00 ) – 702 ( h.07.25 ) – 704 ( h. 07.55 ) – 706 ( h. 08.30 ) – 718 ( h. 11.30 ) – 722 ( h. 12.35 ) – 724 ( h. 13:30 ) – 726 ( h. 14:00 ) – 728 ( h. 14:40 ) – 730 ( h. 15:00 ) – 732 ( h. 15:30 ) In partenza da Angera Corse: 701 ( h. 07.05 ) – 703 ( h.07.30 ) – 705 ( h. 08:00 ) – 707 ( h. 08.35 ) – 719 ( h. 11.35 ) – 723 ( h. 12.40 ) – 725 ( h. 13:35 ) – 727 ( h. 14:05 ) – 729 ( h. 14:45 ) – 731 ( h. 15:05 ) – 733 ( h. 15:35 ) In partenza da Stresa Corse: 20 ( h. 11.30 ) – 22 ( h. 13.35 ) – 24 ( h.15.15 ) In partenza da Intra Corsa: 21 ( h. 12.35 ) In partenza da Pallanza Corse: 23 ( h. 14.25 ) In partenza da Cannero Riviera Corse: 76 ( h. 10.20 ) – 80 ( h. 12.35 ) – 82 ( h. 13.50 ) In partenza da Cannobio Corse: 79 ( h. 11.35 ) – 81 ( h. 13.00 ) – 89 (h.15.30) In partenza da Luino Corsa 78 ( h. 11.00 ) – Corsa 88 ( h. 14.55 ) Arona, 14 Dicembre 2026 LA DIREZIONE",
+      "published_at": "2026-12-14T14:54:13+01:00",
+      "updated_at": "2026-12-14T14:54:13+01:00",
+      "valid_from": null,
+      "valid_until": null,
+      "closure_window": null,
+      "services": [],
+      "content_hash": "7cf1ea217c35a387c1446fe2363d07c35e635f67e89f8841f6d8c4ab4cd7f051",
+      "first_seen_at": "2026-12-15T05:59:30+01:00"
+    },
     {
       "id": "telegram-2961",
       "source": "Comune di Verbania · Telegram",
