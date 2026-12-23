@@ -2,14 +2,14 @@
   "meta": {
     "app": "SS34Up",
     "version": 1,
-    "generated_at": "2026-12-22T16:50:02+01:00",
+    "generated_at": "2026-12-23T16:45:30+01:00",
     "timezone": "Europe/Rome",
     "update_schedule": [
       "10:00",
       "18:00"
     ],
     "schedule_note": "Aggiornamento automatico alle 10:00 e 18:00, ora italiana.",
-    "content_hash": "5657f867b604b60827946b6892a51a4e264468d16d8323d9b73bce9a4e8942cf",
+    "content_hash": "507d1d5bcdd3ded407153aa8181dc5e70f4f6f666c41c4ae1b67c78409b397ef",
     "sources": [
       {
         "id": "comune-verbania",
@@ -2948,29 +2948,6 @@
       "calendar_updated_label": "",
       "content_hash": "4607409afd5333530c678eeab698cb23ddcc424ec3121e6cb03f4c71d848c70c",
       "first_seen_at": "2026-12-02T23:55:34+01:00"
-    },
-    {
-      "id": "navigazione-613350",
-      "source": "Navigazione Laghi",
-      "source_id": "613350",
-      "source_url": "https://www.navigazionelaghi.it/avvisi/limitazione-traghetti-intra-laveno-intra-4/",
-      "source_api": "https://www.navigazionelaghi.it/wp-json/wp/v2/avvisi?lago=9&per_page=100",
-      "category": "navigazione",
-      "tags": [
-        "Navigazione Laghi",
-        "Lago Maggiore"
-      ],
-      "title": "LIMITAZIONE TRAGHETTI INTRA – LAVENO – INTRA",
-      "summary": "NAVIGAZIONE LAGO MAGGIORE GESTIONE GOVERNATIVA AVVISO AL PUBBLICO n° 32/26 SI PORTA A CONOSCENZA DELLA CLIENTELA CHE A CAUSA DEL BASSO LIVELLO DELLE ACQUE DEL LAGO, A PARTIRE DA DOMANI, VENERDI’ 27 OTTOBRE, SINO A NUOVA DISPOSIZIONE, IL PESO MASSIMO COMPLESSIVO A PIENO CARICO DEGLI AUTOMEZZI AMMESSI A BORDO DELLE MOTON…",
-      "body_text": "NAVIGAZIONE LAGO MAGGIORE GESTIONE GOVERNATIVA AVVISO AL PUBBLICO n° 32/26 SI PORTA A CONOSCENZA DELLA CLIENTELA CHE A CAUSA DEL BASSO LIVELLO DELLE ACQUE DEL LAGO, A PARTIRE DA DOMANI, VENERDI’ 27 OTTOBRE, SINO A NUOVA DISPOSIZIONE, IL PESO MASSIMO COMPLESSIVO A PIENO CARICO DEGLI AUTOMEZZI AMMESSI A BORDO DELLE MOTONAVI TRAGHETTO VIENE RIDOTTO A 380 q.li. Arona, 26 Novembre 2026 LA DIREZIONE",
-      "published_at": "2026-11-26T15:14:25+01:00",
-      "updated_at": "2026-11-26T15:14:25+01:00",
-      "valid_from": null,
-      "valid_until": null,
-      "closure_window": null,
-      "services": [],
-      "content_hash": "ad65c71f85c37fbf788788ec5adc16b5d09cb91534ead659895cf36eb16655d4",
-      "first_seen_at": "2026-11-26T19:23:33+01:00"
     },
     {
       "id": "navigazione-611852",
